@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///C:/Users/Jpmon/Downloads/bmo_systems_site5_2.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMO Sistemas Industriais — Automação &amp; Engenharia</title>
+<meta name="description" content="Soluções em automação de processos, engenharia elétrica e sistemas industriais. Inovação que move a indústria.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="file:///C:/Users/Jpmon/Downloads/bmo_systems_site5_files/css2" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1117;
+  --navy-mid: #161b27;
+  --navy-light: #1e2636;
+  --orange: #E96C2E;
+  --orange-glow: rgba(233,108,46,0.22);
+  --orange-dim: rgba(233,108,46,0.08);
+  --steel: #8b9ab0;
+  --steel-light: #c2cede;
+  --border: rgba(255,255,255,0.07);
+  --border-bright: rgba(255,255,255,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--navy);
+  color: #d4dce9;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,17,23,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 32px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: var(--orange);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 17px; color: #fff; letter-spacing: -1px;
+}
+.nav-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 18px; color: #fff;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.nav-brand span { color: var(--orange); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  background: var(--orange); color: #fff;
+  border: none; border-radius: 6px; padding: 9px 20px;
+  font-size: 13px; font-weight: 600; font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.88; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 160px 32px 120px;
+  background: var(--navy);
+}
+
+/* diagonal grid */
+.hero-grid {
+  position: absolute; inset: 0; z-index: 1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* orange accent corner */
+.hero-accent {
+  position: absolute; top: -100px; right: -100px; z-index: 1;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle at center, rgba(233,108,46,0.14) 0%, transparent 65%);
+}
+.hero-accent-2 {
+  position: absolute; bottom: -80px; left: -60px; z-index: 1;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle at center, rgba(233,108,46,0.07) 0%, transparent 70%);
+}
+
+/* diagonal stripe */
+.hero-stripe {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1;
+  overflow: hidden;
+}
+.hero-stripe::after {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 3px; height: 200%;
+  background: linear-gradient(to bottom, transparent, rgba(233,108,46,0.5), transparent);
+  transform: rotate(-25deg);
+  transform-origin: top;
+}
+
+.hero-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 24px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 2px; background: var(--orange);
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 800; color: #fff;
+  line-height: 0.95; letter-spacing: -1px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero h1 em { font-style: normal; color: var(--orange); }
+
+.hero-sub {
+  font-size: 17px; color: var(--steel);
+  line-height: 1.7; max-width: 460px;
+  margin-bottom: 48px;
+}
+
+/* ─── TWO BIG BUTTONS ─── */
+.hero-btns { display: flex; flex-direction: column; gap: 16px; }
+
+.btn-main {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.btn-main::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.btn-main-electric {
+  background: linear-gradient(135deg, #c25820 0%, var(--orange) 60%, #f07d42 100%);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 4px 32px rgba(233,108,46,0.35);
+}
+.btn-main-electric:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 48px rgba(233,108,46,0.5);
+}
+
+.btn-main-flow {
+  background: linear-gradient(135deg, #1e6b47 0%, #278E5D 60%, #2fa870 100%);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 4px 32px rgba(39,142,93,0.35);
+}
+.btn-main-flow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 48px rgba(39,142,93,0.5);
+}
+
+.btn-label-wrap { display: flex; flex-direction: column; }
+.btn-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; opacity: 0.65; margin-bottom: 4px;
+}
+.btn-main-electric .btn-eyebrow { color: rgba(255,255,255,0.8); }
+.btn-main-flow .btn-eyebrow { color: rgba(255,255,255,0.8); }
+.btn-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 700; letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.btn-main-electric .btn-title { color: #fff; }
+.btn-main-flow .btn-title { color: #fff; }
+.btn-desc {
+  font-size: 12px; margin-top: 3px; line-height: 1.4;
+}
+.btn-main-electric .btn-desc { color: rgba(255,255,255,0.75); }
+.btn-main-flow .btn-desc { color: rgba(255,255,255,0.75); }
+
+.btn-arrow {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 18px;
+  transition: transform 0.2s;
+}
+.btn-main:hover .btn-arrow { transform: translateX(4px); }
+.btn-main-electric .btn-arrow { background: rgba(0,0,0,0.2); color: #fff; }
+.btn-main-flow .btn-arrow { background: rgba(0,0,0,0.2); color: #fff; }
+
+/* ─── HERO RIGHT — industrial visual ─── */
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+.circuit-box {
+  width: 100%; max-width: 460px;
+  background: var(--navy-mid);
+  border: 1px solid var(--border-bright);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+.circuit-box::before {
+  content: '';
+  position: absolute; top: -1px; left: 24px; right: 24px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--orange), transparent);
+}
+
+.cb-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.cb-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--orange);
+  background: var(--orange-dim);
+  border: 1px solid rgba(233,108,46,0.2);
+  border-radius: 4px; padding: 3px 10px;
+}
+.cb-status {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: #4ade80; font-weight: 600;
+}
+.cb-status::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  animation: pulse-green 2s infinite;
+}
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* process flow lines */
+.flow-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-bottom: 20px;
+}
+.flow-node {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.flow-node.active {
+  border-color: rgba(233,108,46,0.4);
+  background: rgba(233,108,46,0.06);
+}
+.flow-node-icon { font-size: 22px; margin-bottom: 6px; }
+.flow-node-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--steel-light);
+}
+.flow-node.active .flow-node-label { color: var(--orange); }
+
+.flow-connector {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 20px;
+}
+.flow-line { flex: 1; height: 1px; background: var(--border-bright); position: relative; }
+.flow-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--orange); flex-shrink: 0;
+  box-shadow: 0 0 10px var(--orange);
+}
+
+/* metrics row */
+.cb-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cb-metric {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 10px;
+  text-align: center;
+}
+.cb-metric-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px; font-weight: 700; color: #fff;
+  line-height: 1;
+}
+.cb-metric-val span { color: var(--orange); }
+.cb-metric-lbl {
+  font-size: 10px; color: var(--steel);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-top: 4px; font-weight: 600;
+}
+
+/* animated scanning line */
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233,108,46,0.6), transparent);
+  animation: scan 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ─── STRIP ─── */
+.strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--navy-mid);
+  padding: 20px 32px;
+  overflow: hidden;
+}
+.strip-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; gap: 64px;
+  white-space: nowrap;
+}
+.strip-item {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  flex-shrink: 0;
+}
+.strip-item::before { content: '◆'; color: var(--orange); font-size: 8px; }
+
+/* ─── SOLUÇÕES ─── */
+.solutions {
+  padding: 120px 32px;
+  position: relative; z-index: 1;
+}
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 16px;
+}
+.sec-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+
+.sec-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800; color: #fff;
+  text-transform: uppercase; letter-spacing: -0.5px;
+  line-height: 1.0; margin-bottom: 16px;
+}
+.sec-sub { font-size: 16px; color: var(--steel); max-width: 480px; line-height: 1.7; }
+.sec-header { margin-bottom: 64px; }
+
+.solutions-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.sol-card {
+  background: var(--navy-mid); padding: 36px 28px;
+  border-right: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.sol-card:last-child { border-right: none; }
+.sol-card:hover { background: var(--navy-light); }
+.sol-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--orange);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.sol-card:hover::after { transform: scaleX(1); }
+
+.sol-icon {
+  width: 52px; height: 52px;
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 20px;
+  background: var(--navy-light);
+}
+.sol-card:hover .sol-icon { border-color: rgba(233,108,46,0.4); }
+
+.sol-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px; font-weight: 700; text-transform: uppercase;
+  color: #fff; letter-spacing: 0.02em; margin-bottom: 10px;
+}
+.sol-desc { font-size: 13px; color: var(--steel); line-height: 1.65; }
+
+/* second row */
+.solutions-grid-2 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  border: 1px solid var(--border); border-top: none; border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+/* ─── PRODUTOS ─── */
+.products {
+  padding: 120px 32px;
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.prod-card {
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border-bright);
+  position: relative; text-decoration: none;
+  display: block;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.prod-card:hover { transform: translateY(-6px); }
+
+.prod-card-electric {
+  background: linear-gradient(135deg, #3d1a08 0%, #c25820 100%);
+  box-shadow: 0 8px 32px rgba(233,108,46,0.2);
+}
+.prod-card-electric:hover { box-shadow: 0 24px 60px rgba(233,108,46,0.4); }
+
+.prod-card-flow {
+  background: linear-gradient(135deg, #0d2e1e 0%, #1a5c3a 100%);
+  box-shadow: 0 8px 32px rgba(39,142,93,0.2);
+}
+.prod-card-flow:hover { box-shadow: 0 24px 60px rgba(39,142,93,0.35); }
+
+.prod-card-inner { padding: 48px 40px; position: relative; z-index: 1; }
+
+/* decorative number */
+.prod-number {
+  position: absolute; top: 24px; right: 32px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 120px; font-weight: 800;
+  color: rgba(255,255,255,0.04);
+  line-height: 1; user-select: none;
+}
+
+.prod-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 4px 12px;
+  border-radius: 4px; display: inline-block; margin-bottom: 20px;
+}
+.prod-card-electric .prod-tag {
+  color: #fff; background: rgba(233,108,46,0.25);
+  border: 1px solid rgba(233,108,46,0.5);
+}
+.prod-card-flow .prod-tag {
+  color: #fff; background: rgba(39,142,93,0.25);
+  border: 1px solid rgba(39,142,93,0.5);
+}
+
+.prod-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 3.5vw, 46px); font-weight: 800;
+  text-transform: uppercase; line-height: 0.95; letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+.prod-card-electric .prod-title { color: #fff; }
+.prod-card-flow .prod-title { color: #fff; }
+
+.prod-desc { font-size: 14px; line-height: 1.7; margin-bottom: 32px; }
+.prod-card-electric .prod-desc { color: rgba(255,255,255,0.75); }
+.prod-card-flow .prod-desc { color: rgba(255,255,255,0.7); }
+
+.prod-features { list-style: none; margin-bottom: 40px; display: flex; flex-direction: column; gap: 8px; }
+.prod-features li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+}
+.prod-card-electric .prod-features li { color: rgba(255,255,255,0.85); }
+.prod-card-flow .prod-features li { color: rgba(255,255,255,0.8); }
+.prod-features li::before {
+  content: '';
+  width: 16px; height: 16px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23E96C2E' d='M6.5 11.5L3 8l1-1 2.5 2.5 5-5 1 1z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center;
+}
+
+.prod-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px; border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  transition: all 0.2s;
+}
+.prod-card-electric .prod-btn {
+  background: rgba(255,255,255,0.15); color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.prod-card-electric .prod-btn:hover {
+  background: rgba(255,255,255,0.22);
+}
+.prod-card-flow .prod-btn {
+  background: rgba(255,255,255,0.15); color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.prod-card-flow .prod-btn:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+/* ─── NÚMEROS ─── */
+.numbers {
+  padding: 100px 32px;
+  position: relative; z-index: 1;
+}
+.numbers-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.num-item {
+  background: var(--navy);
+  padding: 48px 32px;
+  text-align: center;
+}
+.num-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 64px; font-weight: 800; line-height: 1;
+  color: #fff; letter-spacing: -2px;
+}
+.num-val span { color: var(--orange); }
+.num-lbl {
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--steel); margin-top: 10px;
+}
+
+/* ─── SETORES ─── */
+.sectors {
+  padding: 120px 32px;
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+.sectors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sector-card {
+  background: var(--navy); border: 1px solid var(--border);
+  border-radius: 10px; padding: 28px 22px;
+  text-align: center; transition: border-color 0.25s, transform 0.25s;
+}
+.sector-card:hover { border-color: rgba(233,108,46,0.4); transform: translateY(-4px); }
+.sector-icon { font-size: 32px; margin-bottom: 14px; }
+.sector-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: #fff; margin-bottom: 6px;
+}
+.sector-desc { font-size: 12px; color: var(--steel); line-height: 1.5; }
+
+/* ─── CTA ─── */
+.cta-section {
+  padding: 140px 32px;
+  background: var(--navy);
+  text-align: center; position: relative; overflow: hidden;
+  z-index: 1;
+}
+.cta-glow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(233,108,46,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 6vw, 72px); font-weight: 800;
+  text-transform: uppercase; color: #fff;
+  line-height: 0.95; letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+.cta-section h2 em { font-style: normal; color: var(--orange); }
+.cta-sub { font-size: 17px; color: var(--steel); line-height: 1.7; margin-bottom: 48px; }
+.cta-btns { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.cta-btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 8px;
+  background: var(--orange); color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 4px 32px rgba(233,108,46,0.4);
+  transition: all 0.2s;
+}
+.cta-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(233,108,46,0.5); }
+.cta-btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 8px;
+  background: transparent; color: rgba(255,255,255,0.7);
+  border: 1px solid var(--border-bright);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  transition: all 0.2s;
+}
+.cta-btn-ghost:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+.cta-btn-flow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 8px;
+  background: linear-gradient(135deg, #1e6b47 0%, #278E5D 60%, #2fa870 100%);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 4px 28px rgba(39,142,93,0.35);
+  transition: all 0.2s;
+}
+.cta-btn-flow:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(39,142,93,0.5); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #080b10;
+  border-top: 1px solid var(--border);
+  padding: 60px 32px 32px;
+  position: relative; z-index: 1;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 40px; margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-logo { display: flex; align-items: center; gap: 12px; }
+.footer-logo-icon {
+  width: 40px; height: 40px; background: var(--orange);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 18px; color: #fff;
+}
+.footer-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.04em; color: #fff;
+}
+.footer-brand span { color: var(--orange); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+
+.footer-links { display: flex; gap: 32px; flex-wrap: wrap; }
+.footer-links a {
+  color: rgba(255,255,255,0.35); font-size: 13px;
+  text-decoration: none; transition: color 0.2s;
+  font-weight: 500;
+}
+.footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+/* ─── ANIMAÇÕES ─── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim { opacity: 0; animation: fade-up 0.7s ease forwards; }
+.anim-d1 { animation-delay: 0.1s; }
+.anim-d2 { animation-delay: 0.2s; }
+.anim-d3 { animation-delay: 0.35s; }
+.anim-d4 { animation-delay: 0.5s; }
+.anim-d5 { animation-delay: 0.65s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { display: none; }
+  .solutions-grid, .solutions-grid-2 { grid-template-columns: 1fr; }
+  .sol-card { border-right: none; border-bottom: 1px solid var(--border); }
+  .products-grid { grid-template-columns: 1fr; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+  .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { flex-direction: column; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .sectors-grid { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 120px 20px 80px; }
+}
+</style>
+</head>
+<body style="">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#" class="nav-logo">
+      <div class="nav-logo-icon">B</div>
+      <div class="nav-brand">BMO <span>Sistemas</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#solucoes">Soluções</a></li>
+      <li><a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#produtos">Produtos</a></li>
+      <li><a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent-2"></div>
+  <div class="hero-stripe"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1 class="anim anim-d2">
+        Sistemas<br>
+        <em>inteligentes</em><br>
+        para a<br>
+        indústria
+      </h1>
+      <p class="hero-sub anim anim-d3">
+        Soluções integradas em automação de processos, engenharia elétrica e
+        gestão técnica — entregamos resultados reais.
+      </p>
+
+      <div class="hero-btns anim anim-d4">
+        <!-- BOTÃO 1 — BMO Sistemas Elétricos -->
+        <a href="https://bmo-sistemas-eletricos.base44.app/" target="_blank" class="btn-main btn-main-electric">
+          <div class="btn-label-wrap">
+            <span class="btn-eyebrow">Plataforma de Engenharia</span>
+            <span class="btn-title">BMO Sistemas Elétricos</span>
+            <span class="btn-desc">Gestão de equipes, gestão operacional, controle de laudos de clientes</span>
+          </div>
+          <div class="btn-arrow">→</div>
+        </a>
+
+        <!-- BOTÃO 2 — BMO Flow -->
+        <a href="https://bmo-flow.base44.app/" target="_blank" class="btn-main btn-main-flow">
+          <div class="btn-label-wrap">
+            <span class="btn-eyebrow">Gestão de Processos</span>
+            <span class="btn-title">BMO Flow</span>
+            <span class="btn-desc">Automação de fluxos e workflows industriais</span>
+          </div>
+          <div class="btn-arrow">→</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- VISUAL DIREITO -->
+    <div class="hero-visual anim anim-d5">
+      <div class="circuit-box">
+        <div class="scan-line"></div>
+        <div class="cb-header">
+          <span class="cb-tag">Sistemas Industriais</span>
+          <span class="cb-status">Sistema Online</span>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-node">
+            <div class="flow-node-icon">⚡</div>
+            <div class="flow-node-label">Subestações</div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-node-icon">⛈️</div>
+            <div class="flow-node-label">SPDA</div>
+          </div>
+          <div class="flow-node active">
+            <div class="flow-node-icon">🛡️</div>
+            <div class="flow-node-label">Aterramento</div>
+          </div>
+        </div>
+
+        <div class="flow-connector">
+          <div class="flow-dot"></div>
+          <div class="flow-line"></div>
+          <div class="flow-dot"></div>
+          <div class="flow-line"></div>
+          <div class="flow-dot"></div>
+        </div>
+
+        <div style="margin-bottom:16px;font-size:11px;color:var(--steel);line-height:1.55;padding:12px;background:var(--navy-light);border-radius:8px;border:1px solid var(--border)">
+          <span style="color:var(--orange);font-family:&#39;Barlow Condensed&#39;,sans-serif;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:6px">Gestão operacional</span>
+          Controle de validades · Segurança do trabalho · Documentação técnica
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">Automação de Processos</div>
+    <div class="strip-item">Engenharia Elétrica Industrial</div>
+    <div class="strip-item">Subestações AT/MT</div>
+    <div class="strip-item">NR10 &amp; SPDA</div>
+    <div class="strip-item">Sistemas de Proteção</div>
+    <div class="strip-item">Laudos e Relatórios Técnicos</div>
+    <div class="strip-item">SCADA &amp; Supervisório</div>
+    <div class="strip-item">Aterramento &amp; SPDA</div>
+  </div>
+</div>
+
+<!-- SOLUÇÕES -->
+<section class="solutions" id="solucoes">
+  <div class="section-inner">
+    <div class="sec-header">
+      <div class="sec-eyebrow">O que fazemos</div>
+      <h2 class="sec-title">Soluções<br>completas</h2>
+      <p class="sec-sub">Da concepção ao comissionamento, cobrimos todo o ciclo de vida dos seus sistemas industriais e elétricos.</p>
+    </div>
+
+    <div class="solutions-grid">
+      <div class="sol-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="sol-icon">⚡</div>
+        <div class="sol-title">Subestações</div>
+        <p class="sol-desc">Inspeções, laudos e relatórios técnicos para subestações de média tensão, com geração automatizada e controle de validade integrado.</p>
+      </div>
+      <div class="sol-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="sol-icon">⛈️</div>
+        <div class="sol-title">SPDA</div>
+        <p class="sol-desc">Projetos e laudos técnicos de proteção contra descargas atmosféricas conforme ABNT NBR 5419, com emissão de relatórios padronizados.</p>
+      </div>
+      <div class="sol-card" style="border-right-width: medium; border-right-style: none; border-right-color: currentcolor; opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="sol-icon">🛡️</div>
+        <div class="sol-title">Aterramento</div>
+        <p class="sol-desc">Laudos e medições de sistemas de aterramento elétrico industrial, com rastreabilidade e controle de vencimento de certificações.</p>
+      </div>
+    </div>
+    <div class="solutions-grid-2">
+      <div class="sol-card" style="border-right: 1px solid var(--border); opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="sol-icon">📋</div>
+        <div class="sol-title">Controle de Validades</div>
+        <p class="sol-desc">Monitoramento automático do vencimento de laudos emitidos, com alertas antecipados e dashboard de status por cliente.</p>
+      </div>
+      <div class="sol-card" style="border-right: 1px solid var(--border); opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="sol-icon">⚙️</div>
+        <div class="sol-title">Gestão Operacional</div>
+        <p class="sol-desc">Organização de equipes, programação de visitas técnicas e controle de documentação de colaboradores em uma única plataforma.</p>
+      </div>
+      <div class="sol-card" style="border-right-width: medium; border-right-style: none; border-right-color: currentcolor; opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="sol-icon">💼</div>
+        <div class="sol-title">Fluxo de Caixa &amp; Gestão Comercial</div>
+        <p class="sol-desc">CRM completo, controle financeiro previsível, gestão de orçamentos e acompanhamento de demandas comerciais via BMO Flow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="numbers">
+  <div class="section-inner">
+    <div class="numbers-grid">
+      <div class="num-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="num-val">1000<span>+</span></div>
+        <div class="num-lbl">Relatórios emitidos</div>
+      </div>
+      <div class="num-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="num-val">80<span>%</span></div>
+        <div class="num-lbl">Ganho de tempo</div>
+      </div>
+      <div class="num-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="num-val">↑</div>
+        <div class="num-lbl">Qualidade de entrega</div>
+      </div>
+      <div class="num-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="num-val">✓</div>
+        <div class="num-lbl">Padronização garantida</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section class="products" id="produtos">
+  <div class="section-inner">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Nossas Plataformas</div>
+      <h2 class="sec-title">Tecnologia<br>que transforma</h2>
+      <p class="sec-sub">Duas plataformas desenvolvidas para modernizar a operação de empresas de engenharia elétrica e industrial.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- CARD 1 — BMO Sistemas Elétricos -->
+      <a href="https://bmo-sistemas-eletricos.base44.app/" target="_blank" class="prod-card prod-card-electric" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="prod-number">01</div>
+        <div class="prod-card-inner">
+          <span class="prod-tag">Engenharia Elétrica</span>
+          <h3 class="prod-title">BMO<br>Sistemas<br>Elétricos</h3>
+          <p class="prod-desc">Plataforma completa para gestão de clientes, geração automática de relatórios técnicos e controle de validade de certificações e laudos.</p>
+          <ul class="prod-features">
+            <li>Geração automática de relatórios técnicos personalizados</li>
+            <li>Check-list de visita técnica de Subestações</li>
+            <li>Controle de validade de laudos emitidos</li>
+            <li>Gestão de controle de documentação de equipe</li>
+            <li>Programação e gestão operacional</li>
+          </ul>
+          <span class="prod-btn">Acessar plataforma →</span>
+        </div>
+      </a>
+
+      <!-- CARD 2 — BMO Flow -->
+      <a href="https://bmo-flow.base44.app/" target="_blank" class="prod-card prod-card-flow" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s; animation-play-state: running;">
+        <div class="prod-number">02</div>
+        <div class="prod-card-inner">
+          <span class="prod-tag">Gestão de Processos</span>
+          <h3 class="prod-title">BMO<br>Flow</h3>
+          <p class="prod-desc">CRM completo, fluxo de caixa previsível e gestão de processos comerciais. Elimine planilhas e centralize toda a operação comercial em uma plataforma inteligente.</p>
+          <ul class="prod-features">
+            <li>Controle e fluxo de caixa previsível</li>
+            <li>Controle de demandas comerciais</li>
+            <li>Gestão de clientes e orçamentos</li>
+            <li>Dashboard em tempo real</li>
+            <li>Rastreabilidade de processos</li>
+            <li>CRM completo e direto ao ponto</li>
+          </ul>
+          <span class="prod-btn">Acessar BMO Flow →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="sec-eyebrow" style="justify-content:center;margin-bottom:20px">Fale com a BMO</div>
+    <h2>Pronto para<br><em>automatizar</em><br>seu processo?</h2>
+    <p class="cta-sub">Entre em contato com nossa equipe e descubra como as soluções BMO podem transformar a operação da sua empresa.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto;">
+      <a href="https://bmo-sistemas-eletricos.base44.app/" target="_blank" class="cta-btn-primary" style="text-align:center;justify-content:center;">
+        Acessar BMO Sistemas Elétricos →
+      </a>
+      <a href="https://bmo-flow.base44.app/" target="_blank" class="cta-btn-flow" style="text-align:center;justify-content:center;">
+        Acessar BMO Flow →
+      </a>
+      <a href="https://wa.me/5585999669502" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: rgb(37, 211, 102); color: rgb(255, 255, 255); font-weight: 700; font-size: 15px; padding: 16px 20px; border-radius: 999px; text-decoration: none; transition: background 0.2s;" onmouseover="this.style.background=&#39;#1ebe5d&#39;" onmouseout="this.style.background=&#39;#25D366&#39;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+        Falar pelo WhatsApp
+      </a>
+      <button onclick="openPlanos()" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: transparent; color: rgb(255, 255, 255); font-weight: 700; font-size: 15px; padding: 16px 20px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.35); cursor: pointer; transition: border-color 0.2s, background 0.2s;" onmouseover="this.style.background=&#39;rgba(255,255,255,0.08)&#39;;this.style.borderColor=&#39;rgba(255,255,255,0.7)&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.borderColor=&#39;rgba(255,255,255,0.35)&#39;">
+        ✦ Ver Planos e Preços
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DE PLANOS -->
+<div id="modal-planos" onclick="if(event.target===this)fecharPlanos()" style="display: none; position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.75); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background:#111827;border:1px solid rgba(255,255,255,0.1);border-radius:20px;width:100%;max-width:860px;max-height:90vh;overflow-y:auto;padding:40px 36px;position:relative;">
+
+    <!-- Fechar -->
+    <button onclick="fecharPlanos()" style="position:absolute;top:18px;right:22px;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer;line-height:1;">✕</button>
+
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="display:inline-block;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:5px 18px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:14px;">Planos &amp; Preços</div>
+      <h2 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 8px;">Escolha a melhor periodicidade</h2>
+      <p style="color:rgba(255,255,255,0.45);font-size:14px;margin:0;">Pague menos economizando no semestre ou no ano.</p>
+    </div>
+
+    <!-- Toggle de produto -->
+    <div style="display:flex;justify-content:center;gap:10px;margin-bottom:32px;">
+      <button id="tab-eletrico" onclick="switchProduto(&#39;eletrico&#39;)" style="padding: 9px 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s; background: transparent; color: rgba(255, 255, 255, 0.5);">⚡ BMO Sistemas Elétricos</button>
+      <button id="tab-flow" onclick="switchProduto(&#39;flow&#39;)" style="padding: 9px 22px; border-radius: 999px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s; background: linear-gradient(135deg, rgb(139, 92, 246), rgb(109, 40, 217)); color: rgb(255, 255, 255);">◈ BMO Flow</button>
+    </div>
+
+    <!-- Cards de plano -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+
+      <!-- MENSAL -->
+      <div style="background:#1a2235;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 22px;text-align:center;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:12px;">Mensal</div>
+        <div style="font-size:40px;font-weight:800;color:#fff;line-height:1;">R$&nbsp;150</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.35);margin:6px 0 20px;">/mês</div>
+        <div style="height:1px;background:rgba(255,255,255,0.07);margin-bottom:20px;"></div>
+        <ul style="list-style:none;padding:0;margin:0 0 24px;text-align:left;display:flex;flex-direction:column;gap:10px;">
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Acesso completo à plataforma</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Suporte via WhatsApp</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Atualizações incluídas</li>
+        </ul>
+        <a href="https://wa.me/5585999669502?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20do%20BMO%20Flow." target="_blank" style="display:block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;font-weight:700;font-size:13px;padding:12px;border-radius:10px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background=&#39;rgba(255,255,255,0.14)&#39;" onmouseout="this.style.background=&#39;rgba(255,255,255,0.08)&#39;" data-tipo="mensal">Contratar →</a>
+      </div>
+
+      <!-- SEMESTRAL — destaque -->
+      <div style="background:linear-gradient(160deg,#1e3a5f,#1a2235);border:1.5px solid #3b82f6;border-radius:16px;padding:28px 22px;text-align:center;position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#3b82f6;color:#fff;font-size:10px;font-weight:800;letter-spacing:0.1em;padding:4px 14px;border-radius:999px;white-space:nowrap;text-transform:uppercase;">1 mês grátis</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:#93c5fd;text-transform:uppercase;margin-bottom:12px;">Semestral</div>
+        <div style="font-size:40px;font-weight:800;color:#fff;line-height:1;">R$&nbsp;750</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.45);margin:6px 0 4px;">/6 meses</div>
+        <div style="font-size:11px;color:#93c5fd;margin-bottom:20px;">≈ R$ 125/mês</div>
+        <div style="height:1px;background:rgba(59,130,246,0.25);margin-bottom:20px;"></div>
+        <ul style="list-style:none;padding:0;margin:0 0 24px;text-align:left;display:flex;flex-direction:column;gap:10px;">
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Acesso completo à plataforma</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Suporte via WhatsApp</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Atualizações incluídas</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#60a5fa;font-size:15px;">★</span> 1 mês gratuito</li>
+        </ul>
+        <a href="https://wa.me/5585999669502?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20semestral%20do%20BMO%20Flow." target="_blank" style="display:block;background:#3b82f6;color:#fff;font-weight:700;font-size:13px;padding:12px;border-radius:10px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background=&#39;#2563eb&#39;" onmouseout="this.style.background=&#39;#3b82f6&#39;" data-tipo="semestral">Contratar →</a>
+      </div>
+
+      <!-- ANUAL -->
+      <div style="background:linear-gradient(160deg,#1a2e1a,#1a2235);border:1.5px solid #22c55e;border-radius:16px;padding:28px 22px;text-align:center;position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#22c55e;color:#fff;font-size:10px;font-weight:800;letter-spacing:0.1em;padding:4px 14px;border-radius:999px;white-space:nowrap;text-transform:uppercase;">2 meses grátis</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:#86efac;text-transform:uppercase;margin-bottom:12px;">Anual</div>
+        <div style="font-size:40px;font-weight:800;color:#fff;line-height:1;">R$&nbsp;1.200</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.45);margin:6px 0 4px;">/ano</div>
+        <div style="font-size:11px;color:#86efac;margin-bottom:20px;">≈ R$ 100/mês</div>
+        <div style="height:1px;background:rgba(34,197,94,0.25);margin-bottom:20px;"></div>
+        <ul style="list-style:none;padding:0;margin:0 0 24px;text-align:left;display:flex;flex-direction:column;gap:10px;">
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Acesso completo à plataforma</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Suporte via WhatsApp</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">✓</span> Atualizações incluídas</li>
+          <li style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.7);"><span style="color:#4ade80;font-size:15px;">★</span> 4 meses gratuitos</li>
+        </ul>
+        <a href="https://wa.me/5585999669502?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20anual%20do%20BMO%20Flow." target="_blank" style="display:block;background:#22c55e;color:#fff;font-weight:700;font-size:13px;padding:12px;border-radius:10px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background=&#39;#16a34a&#39;" onmouseout="this.style.background=&#39;#22c55e&#39;" data-tipo="anual">Contratar →</a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:24px;font-size:12px;color:rgba(255,255,255,0.25);">Pagamento via PIX ou transferência bancária · Suporte (85) 99966-9502</p>
+  </div>
+</div>
+
+<script>
+  const planosData = {
+    eletrico: {
+      nome: '⚡ BMO Sistemas Elétricos',
+      msg_mensal:    'Olá!%20Tenho%20interesse%20no%20plano%20mensal%20do%20BMO%20Sistemas%20Elétricos.',
+      msg_semestral: 'Olá!%20Tenho%20interesse%20no%20plano%20semestral%20do%20BMO%20Sistemas%20Elétricos.',
+      msg_anual:     'Olá!%20Tenho%20interesse%20no%20plano%20anual%20do%20BMO%20Sistemas%20Elétricos.',
+    },
+    flow: {
+      nome: '◈ BMO Flow',
+      msg_mensal:    'Olá!%20Tenho%20interesse%20no%20plano%20mensal%20do%20BMO%20Flow.',
+      msg_semestral: 'Olá!%20Tenho%20interesse%20no%20plano%20semestral%20do%20BMO%20Flow.',
+      msg_anual:     'Olá!%20Tenho%20interesse%20no%20plano%20anual%20do%20BMO%20Flow.',
+    }
+  };
+  let produtoAtivo = 'eletrico';
+
+  function openPlanos() {
+    document.getElementById('modal-planos').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function fecharPlanos() {
+    document.getElementById('modal-planos').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  function switchProduto(p) {
+    produtoAtivo = p;
+    const d = planosData[p];
+    // Atualiza tabs
+    document.getElementById('tab-eletrico').style.background = p === 'eletrico' ? 'linear-gradient(135deg,#3b82f6,#1d4ed8)' : 'transparent';
+    document.getElementById('tab-eletrico').style.border = p === 'eletrico' ? 'none' : '1px solid rgba(255,255,255,0.2)';
+    document.getElementById('tab-eletrico').style.color = p === 'eletrico' ? '#fff' : 'rgba(255,255,255,0.5)';
+    document.getElementById('tab-flow').style.background = p === 'flow' ? 'linear-gradient(135deg,#8b5cf6,#6d28d9)' : 'transparent';
+    document.getElementById('tab-flow').style.border = p === 'flow' ? 'none' : '1px solid rgba(255,255,255,0.2)';
+    document.getElementById('tab-flow').style.color = p === 'flow' ? '#fff' : 'rgba(255,255,255,0.5)';
+    // Atualiza links dos botões Contratar
+    const links = document.querySelectorAll('#modal-planos a[data-tipo]');
+    links.forEach(a => {
+      const tipo = a.getAttribute('data-tipo');
+      a.href = 'https://wa.me/5585999669502?text=' + d['msg_' + tipo];
+    });
+  }
+
+  // Adiciona data-tipo aos links Contratar para o switchProduto funcionar
+  document.addEventListener('DOMContentLoaded', () => {
+    const contratar = document.querySelectorAll('#modal-planos a');
+    const tipos = ['mensal','semestral','anual'];
+    contratar.forEach((a, i) => a.setAttribute('data-tipo', tipos[i]));
+  });
+
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') fecharPlanos(); });
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="footer-logo-icon">B</div>
+          <div>
+            <div class="footer-brand">BMO <span>Sistemas</span> Industriais</div>
+            <div class="footer-tagline">Automação · Engenharia · Inovação</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#solucoes">Soluções</a>
+        <a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#produtos">Plataformas</a>
+        <a href="https://bmo-sistemas-eletricos.base44.app/" target="_blank">BMO Sistemas Elétricos ↗</a>
+        <a href="https://bmo-flow.base44.app/" target="_blank">BMO Flow ↗</a>
+        <a href="file:///C:/Users/Jpmon/Downloads/bmo_industriais_6.html#contato">Contato</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BMO Sistemas Industriais. Todos os direitos reservados.</p>
+      <p style="color:rgba(255,255,255,0.15)">Fortaleza, Ceará — Brasil</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Intersection observer para animações
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.sol-card, .sector-card, .num-item, .prod-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.sol-card, .sector-card, .num-item, .prod-card').forEach(el => revealObs.observe(el));
+
+// Node animation cycle
+const nodes = document.querySelectorAll('.flow-node');
+let cur = 0;
+setInterval(() => {
+  nodes.forEach(n => n.classList.remove('active'));
+  nodes[cur % nodes.length].classList.add('active');
+  cur++;
+}, 1200);
+</script>
+
+
+</body></html>
